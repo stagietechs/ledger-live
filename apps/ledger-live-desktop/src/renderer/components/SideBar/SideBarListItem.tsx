@@ -4,11 +4,15 @@ import Hide from "~/renderer/components/MainSideBar/Hide";
 import Box, { Tabbable } from "~/renderer/components/Box";
 import Tooltip from "~/renderer/components/Tooltip";
 
+interface IconProps {
+  size: "S" | "XS" | "M" | "L" | "XL" | undefined;
+}
+
 export type Props = {
   label: string | ((a: Props) => React.ReactNode);
   desc?: (a: Props) => React.ReactNode;
-  icon?: React.ComponentType<{ size?: number }>;
-  iconSize?: number;
+  icon?: ({ size }: IconProps) => JSX.Element;
+  iconSize?: IconProps["size"];
   disabled?: boolean;
   iconActiveColor: string | undefined;
   NotifComponent?: React.ReactNode;
@@ -22,7 +26,7 @@ class SideBarListItem extends PureComponent<Props> {
   render() {
     const {
       icon: Icon,
-      iconSize,
+      iconSize = "S",
       label,
       desc,
       iconActiveColor,
@@ -56,7 +60,7 @@ class SideBarListItem extends PureComponent<Props> {
           onClick={disabled ? undefined : onClick}
           disabled={disabled}
         >
-          {!!Icon && <Icon size={iconSize || 16} />}
+          {!!Icon && <Icon size={iconSize} />}
           <Box grow shrink>
             <Hide visible={!collapsed}>
               <Box horizontal justifyContent="space-between" alignItems="center">
